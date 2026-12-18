@@ -104,3 +104,7 @@
 .transfer-accept{width:100%;padding:9px;border:0;background:#07c160;color:white;font-size:11px;cursor:pointer}
 .wechat-transfer.is-received{background:#b7b7b2}
 .wechat-transfer.is-received .transfer-foot{background:#f6f6f4;color:#888}
+
+/* Optional hidden system chrome */
+.phone-shell.hide-system-bars .status-bar,.phone-shell.hide-system-bars .home-indicator{display:none!important}
+.phone-shell.hide-system-bars .home-screen{height:100%}

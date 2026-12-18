@@ -135,3 +135,18 @@
 .switch-control input:focus-visible+.switch-track{outline:2px solid #879c7b;outline-offset:3px}
 .phone-shell.hide-system-bars .status-bar,.phone-shell.hide-system-bars .home-indicator{display:none!important}
 .phone-shell.hide-system-bars .home-screen{height:100%;padding-top:22px}
+
+
+/* ChatGPT-style composer plus button and floating tool menu */
+.compose-plus-wrap{position:relative;flex:none;display:flex;align-items:center}
+.compose-plus{width:36px;height:36px;border:0;border-radius:50%;background:#f1f1ef;color:#30312d;font-size:0;display:grid;place-items:center;cursor:pointer;transition:background .18s ease,transform .18s ease}
+.compose-plus span{font-size:25px;font-weight:300;line-height:1;transform:translateY(-1px)}
+.compose-plus:hover{background:#e8e8e5}
+.compose-plus.is-open{transform:none;background:#e8e8e5}
+.compose-plus.is-open span{transform:rotate(45deg)}
+.compose-accordion{position:absolute;z-index:40;left:0;bottom:calc(100% + 10px);width:174px;display:flex;flex-direction:column;gap:2px;padding:7px;background:#fff;border:1px solid #ededeb;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.12);max-height:none;opacity:1;overflow:visible}
+.compose-accordion.hidden{display:none}
+.compose-accordion.expanded{max-height:none;padding:7px}
+.compose-accordion button{width:100%;min-width:0;display:flex;align-items:center;gap:11px;padding:11px 10px;border:0;border-radius:10px;background:transparent;text-align:left;font-size:12px;color:#333}
+.compose-accordion button:hover{background:#f5f5f3}
+.compose-accordion .tool-icon{width:25px;height:25px;flex:none;display:grid;place-items:center;border-radius:8px;background:#f2f2ef;color:#666;font-size:15px}

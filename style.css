@@ -119,3 +119,19 @@
 .conversation-body{scroll-behavior:smooth;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .wechat-bubble{animation:messageIn .18s ease both}
 @keyframes messageIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+
+
+/* iOS-style status bar visibility switch */
+.setting-switch-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0 3px}
+.setting-switch-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
+.setting-switch-copy b{font-size:12px;font-weight:600;color:#383934}
+.setting-switch-copy small{font-size:10px;line-height:1.5;color:#999}
+.switch-control{position:relative;display:inline-flex;flex:none;width:48px;height:29px;cursor:pointer}
+.switch-control input{position:absolute;width:1px;height:1px;opacity:0}
+.switch-track{position:absolute;inset:0;border-radius:20px;background:#deded9;transition:background .22s ease}
+.switch-track:after{content:"";position:absolute;left:3px;top:3px;width:23px;height:23px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0002;transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.switch-control input:checked+.switch-track{background:#8da77f}
+.switch-control input:checked+.switch-track:after{transform:translateX(19px)}
+.switch-control input:focus-visible+.switch-track{outline:2px solid #879c7b;outline-offset:3px}
+.phone-shell.hide-system-bars .status-bar,.phone-shell.hide-system-bars .home-indicator{display:none!important}
+.phone-shell.hide-system-bars .home-screen{height:100%;padding-top:22px}

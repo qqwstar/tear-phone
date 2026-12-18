@@ -25,3 +25,34 @@
 .update-footnote{text-align:center;color:#bbb;font-size:9px;margin-top:13px}
 @keyframes updateFade{from{opacity:0}to{opacity:1}}@keyframes updateRise{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:420px){.update-card{padding:23px 20px 18px;border-radius:24px}.update-list{gap:11px}}
+
+
+/* Refined conversation UI, role menu, kinship card and avatar crop */
+.conversation-body{background:#f5f5f3;border-radius:19px;padding:18px 10px}
+.message-row{gap:10px;margin:15px 7px;align-items:flex-end}
+.message-avatar{width:32px;height:32px;border-radius:11px;background:#ecece8;color:#777}
+.wechat-bubble{max-width:78%;padding:12px 15px;border-radius:5px 17px 17px 17px;background:#fff;color:#353630;font-size:12px;line-height:1.85;box-shadow:0 3px 12px rgba(32,34,28,.045)}
+.message-row.mine .wechat-bubble{background:#dcebd5;border-radius:17px 5px 17px 17px}
+.message-time{margin:17px 0 13px;color:#b6b6af;font-size:9px}
+.conversation-top{border-bottom:1px solid #f1f1ee;padding-bottom:15px}
+.conversation-person{position:relative}
+.avatar-edit{border:0;padding:0;cursor:pointer}
+.role-more-wrap{position:relative;margin-left:2px}
+.role-more{width:34px;height:34px;border:0;border-radius:50%;background:#f5f5f2;color:#65665f;font-size:22px;line-height:15px;letter-spacing:1px;cursor:pointer}
+.role-menu{position:absolute;z-index:20;right:0;top:40px;width:132px;padding:6px;background:#fff;border:1px solid #eee;border-radius:13px;box-shadow:0 10px 30px #00000016}
+.role-menu.hidden{display:none}
+.role-menu button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:10px;border-radius:8px;font-size:11px;color:#444}
+.role-menu button:hover{background:#f5f5f2}
+.feature-overlay{position:fixed;inset:0;z-index:100001;background:#25262066;backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:20px}
+.feature-card{position:relative;width:min(100%,360px);max-height:88vh;overflow:auto;background:#fff;border-radius:24px;padding:25px 22px;box-shadow:0 20px 70px #0002}
+.feature-card h2{font-size:21px;margin:9px 0 5px;color:#30312d}
+.feature-kicker{font-size:9px;letter-spacing:2px;color:#a2a49a;font-weight:700}
+.feature-subtitle{font-size:11px;color:#999;line-height:1.7;margin:0 0 17px}
+.feature-card label{display:block;font-size:10px;color:#777;margin:13px 0 0}
+.feature-card label .field{display:block;margin-top:6px}
+.feature-close{position:absolute;right:16px;top:15px;border:0;background:#f4f4f1;border-radius:50%;width:29px;height:29px;font-size:19px;color:#777}
+.crop-preview{width:100%;max-height:260px;margin:13px auto 17px;overflow:hidden;border-radius:15px;background:#f0f0ed;display:flex;align-items:center;justify-content:center}
+.crop-preview img{width:100%;height:100%;object-fit:cover;transform-origin:center;transition:transform .08s}
+.crop-range{display:block;width:100%;margin:9px 0 0;accent-color:#727e68}
+.crop-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}
+.crop-actions .action-button{margin-top:0}

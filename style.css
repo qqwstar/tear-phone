@@ -150,3 +150,17 @@
 .compose-accordion button{width:100%;min-width:0;display:flex;align-items:center;gap:11px;padding:11px 10px;border:0;border-radius:10px;background:transparent;text-align:left;font-size:12px;color:#333}
 .compose-accordion button:hover{background:#f5f5f3}
 .compose-accordion .tool-icon{width:25px;height:25px;flex:none;display:grid;place-items:center;border-radius:8px;background:#f2f2ef;color:#666;font-size:15px}
+
+/* Natural composer tools: plain plus and left-aligned menu below the input row */
+.conversation-compose-area{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:0}
+.conversation-compose-area .conversation-compose{position:relative}
+.conversation-compose-area .compose-plus-wrap{position:static;width:24px;display:flex;align-items:center;justify-content:flex-start}
+.conversation-compose-area .compose-plus{width:24px;height:36px;padding:0;border:0;border-radius:0;background:transparent;color:#555;box-shadow:none}
+.conversation-compose-area .compose-plus span{font-size:27px;font-weight:300;line-height:1;transform:none}
+.conversation-compose-area .compose-plus:hover,.conversation-compose-area .compose-plus.is-open{background:transparent}
+.conversation-compose-area .compose-plus.is-open span{transform:rotate(45deg)}
+.conversation-compose-area .compose-accordion{position:static;z-index:1;width:max-content;max-width:100%;display:flex;flex-direction:column;align-items:stretch;gap:2px;margin-top:8px;padding:7px;background:#fff;border:1px solid #ededeb;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.09);max-height:0;opacity:0;overflow:hidden;transform:translateY(-4px);transition:max-height .2s ease,opacity .18s ease,transform .18s ease}
+.conversation-compose-area .compose-accordion.hidden{display:none}
+.conversation-compose-area .compose-accordion.expanded{max-height:120px;opacity:1;padding:7px;transform:translateY(0)}
+.conversation-compose-area .compose-accordion button{width:100%;min-width:132px;display:flex;align-items:center;gap:10px;padding:9px 10px;border:0;border-radius:9px;background:transparent;text-align:left;font-size:11px;color:#333}
+.conversation-compose-area .compose-accordion button:hover{background:#f5f5f3}

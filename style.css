@@ -108,3 +108,14 @@
 /* Optional hidden system chrome */
 .phone-shell.hide-system-bars .status-bar,.phone-shell.hide-system-bars .home-indicator{display:none!important}
 .phone-shell.hide-system-bars .home-screen{height:100%}
+
+
+/* Smoother app and conversation interactions */
+.app-screen{transition:opacity .18s ease,transform .22s ease}
+.app-content{scroll-behavior:smooth;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.chat-list-open,.pin-button,.send-round,.compose-plus,.role-more,.new-chat-button{-webkit-tap-highlight-color:transparent;transition:background .16s ease,transform .16s ease,opacity .16s ease}
+.chat-list-open:active,.send-round:active,.compose-plus:active,.new-chat-button:active{transform:scale(.98)}
+.chat-list-open{touch-action:manipulation}
+.conversation-body{scroll-behavior:smooth;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.wechat-bubble{animation:messageIn .18s ease both}
+@keyframes messageIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}

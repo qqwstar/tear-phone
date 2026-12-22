@@ -218,3 +218,38 @@ body{background:var(--tp-mist)}
 .chat-gallery-send:disabled{opacity:.4;cursor:not-allowed}
 .wechat-image-card{max-width:min(230px,65vw);overflow:hidden;border-radius:8px;background:#fff}
 .wechat-image-card img{display:block;width:100%;max-height:360px;object-fit:cover}
+
+
+/* Moodier editorial palette: ink navy, blue-grey, smoky mauve and moonlit ivory.
+   System UI only; preserve the original WeChat chat bubble colors. */
+:root{
+  --tp-charcoal:#303746;
+  --tp-taupe:#77788a;
+  --tp-mist:#aeb4c1;
+  --tp-cream:#eeedf1;
+  --tp-line:#d8d8e0;
+}
+body{background:#aeb4c1}
+.phone-shell{background:#eeedf1;box-shadow:0 26px 90px rgba(31,38,53,.28),0 0 0 8px rgba(238,237,241,.72)}
+.wallpaper{background:linear-gradient(145deg,#d8d9e0 0%,#b9bdc9 48%,#8e96a8 100%)}
+.status-bar,.app-label,.app-topbar h1,.widget-title{color:#303746}
+.date-widget{border-color:#c9cbd5;background:rgba(238,237,241,.62)}
+.date-line,.date-widget p,.app-eyebrow{color:#77788a}
+.icon-tile{background:rgba(238,237,241,.82);color:#394254;border-color:#d0d1da;box-shadow:0 5px 16px rgba(48,55,70,.10)}
+.dock{background:rgba(72,80,99,.18);border-color:rgba(238,237,241,.45);backdrop-filter:blur(18px)}
+.dock-app{background:#e9e8ee;color:#394254}
+.app-screen{background:#eeedf1}
+.app-topbar{border-color:#d8d8e0}
+.back-button,.home-button{background:#dfe0e7;color:#394254}
+.panel,.photo-card{background:#e8e7ed;border-color:#d7d7e0}
+.panel-icon,.empty-symbol,.upload-button,.count-pill{background:#d8d9e2;color:#465066}
+.field{border-color:#d3d4dd;background:#f7f6f8;color:#303746}
+.action-button,.new-chat-button{background:#414b60;color:#f1eff3}
+.action-button.secondary{background:#d8d9e2;color:#394254}
+.hint-panel,.empty-card,.empty{background:#e4e4eb;border-color:#d2d3dd}
+.toast{background:#303746}
+.home-indicator{background:#555d70}
+.phone-shell.chat-fullscreen .conversation-top{background:#eeedf1;border-color:#d8d8e0}
+.phone-shell.chat-fullscreen .conversation-compose-area{background:#eeedf1;border-color:#d8d8e0}
+.chat-gallery-choice{background:#e4e4eb;color:#303746}
+.chat-gallery-choice.selected{border-color:#77788a;box-shadow:0 0 0 2px rgba(119,120,138,.2)}

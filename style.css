@@ -385,3 +385,6 @@ body{background:#aeb4c1}
 .reaction-picker-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
 .reaction-picker-grid button{height:54px;border:1px solid #e1e2e9;border-radius:13px;background:#f8f7fa;font-size:25px}
 .reaction-picker-grid button:active{background:#e8eaf0;transform:scale(.96)}
+
+/* Character's current mood and energy, kept subtle in the chat header. */
+.conversation-person small{display:block;max-width:48vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#858a98;font-size:9px;margin-top:3px}

@@ -565,3 +565,12 @@ html[data-theme="dark"] .offline-bonus-card button{color:#c2cad8}
 .call-card video{width:100%;max-height:260px;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:#202126;margin:12px 0}
 .call-wave{padding:36px 0;font-size:25px;letter-spacing:8px;color:#96968f}
 .call-card .tiny-note{display:block;line-height:1.7;margin:12px 4px 18px}
+
+/* Feedback app */
+.feedback-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.feedback-report-list{display:grid;gap:10px}
+.feedback-report{padding:13px;border:1px solid var(--line,#e7e7e4);border-radius:12px;background:var(--panel,#fff)}
+.feedback-report>small{display:block;color:var(--muted,#888);font-size:11px;margin-top:6px}
+.feedback-report p{font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.feedback-report .feedback-actions{margin-top:8px}
+#appContent .feedback-report-list .empty-card{padding:20px;text-align:center;color:var(--muted,#888)}

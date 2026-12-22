@@ -574,3 +574,8 @@ html[data-theme="dark"] .offline-bonus-card button{color:#c2cad8}
 .feedback-report p{font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
 .feedback-report .feedback-actions{margin-top:8px}
 #appContent .feedback-report-list .empty-card{padding:20px;text-align:center;color:var(--muted,#888)}
+
+.image-prompt-preview{margin:12px 0;padding:12px;border:1px solid var(--line,#e7e7e4);border-radius:10px;background:var(--panel-soft,#f8f8f6)}
+.image-prompt-preview b{font-size:12px}
+.image-prompt-preview p{font-size:12px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;margin:7px 0}
+.image-prompt-preview small{font-size:10px;color:var(--muted,#888);line-height:1.6;display:block}

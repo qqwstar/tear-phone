@@ -164,3 +164,57 @@
 .conversation-compose-area .compose-accordion.expanded{max-height:120px;opacity:1;padding:7px;transform:translateY(0)}
 .conversation-compose-area .compose-accordion button{width:100%;min-width:132px;display:flex;align-items:center;gap:10px;padding:9px 10px;border:0;border-radius:9px;background:transparent;text-align:left;font-size:11px;color:#333}
 .conversation-compose-area .compose-accordion button:hover{background:#f5f5f3}
+
+
+/* Tear Phone system palette: charcoal, taupe, mist grey and cream.
+   Conversation bubbles intentionally keep their existing WeChat colors. */
+:root{
+  --tp-charcoal:#5c5c5a;
+  --tp-taupe:#9c918d;
+  --tp-mist:#c8c7c2;
+  --tp-cream:#fdf9ee;
+  --tp-line:#e7e2d9;
+}
+body{background:var(--tp-mist)}
+.phone-shell{background:var(--tp-cream);box-shadow:0 24px 80px rgba(55,49,44,.16),0 0 0 8px rgba(253,249,238,.9)}
+.wallpaper{background:linear-gradient(145deg,#fdf9ee 0%,#eee9df 58%,#d8d4ce 100%)}
+.status-bar,.app-label,.app-topbar h1,.widget-title{color:var(--tp-charcoal)}
+.date-widget{border-color:var(--tp-line)}
+.date-line,.date-widget p,.app-eyebrow{color:var(--tp-taupe)}
+.icon-tile{background:#f4f0e7;color:var(--tp-charcoal);border-color:#e6e0d6;box-shadow:0 3px 10px rgba(92,92,90,.06)}
+.dock{background:rgba(200,199,194,.35);border-color:#e1ddd5}
+.dock-app{background:var(--tp-cream);color:var(--tp-charcoal)}
+.app-screen{background:var(--tp-cream)}
+.app-topbar{border-color:var(--tp-line)}
+.back-button,.home-button{background:#eee9e1;color:var(--tp-charcoal)}
+.panel,.photo-card{background:#f8f5ed;border-color:#e9e3d9}
+.panel-icon,.empty-symbol,.upload-button,.count-pill{background:#e9e4dc;color:var(--tp-charcoal)}
+.field{border-color:#e4ded5;background:#fffdf8;color:var(--tp-charcoal)}
+.action-button,.new-chat-button{background:var(--tp-charcoal);color:var(--tp-cream)}
+.action-button.secondary{background:#e7e2d9;color:var(--tp-charcoal)}
+.hint-panel,.empty-card,.empty{background:#f3efe7;border-color:#e2dcd2}
+.toast{background:var(--tp-charcoal)}
+.home-indicator{background:var(--tp-charcoal)}
+
+/* Full-height active conversation: keep the phone shell, remove nested margins. */
+.phone-shell.chat-fullscreen .status-bar{display:none}
+.phone-shell.chat-fullscreen .app-screen.chat-mode{inset:0;padding:0;display:flex;flex-direction:column;animation:none}
+.phone-shell.chat-fullscreen .app-screen.chat-mode .app-topbar{display:none}
+.phone-shell.chat-fullscreen .app-screen.chat-mode .app-content{height:100%;min-height:0;flex:1;display:flex;flex-direction:column;overflow:hidden;padding:0}
+.phone-shell.chat-fullscreen .conversation-top{flex:none;padding:14px 18px 12px;background:var(--tp-cream);border-bottom:1px solid var(--tp-line)}
+.phone-shell.chat-fullscreen .conversation-body{flex:1;height:auto;min-height:0;margin:0;border-radius:0;padding:18px 12px 24px;overflow:auto}
+.phone-shell.chat-fullscreen .conversation-compose-area{flex:none;padding:8px 14px max(10px,env(safe-area-inset-bottom));background:var(--tp-cream);border-top:1px solid var(--tp-line)}
+.phone-shell.chat-fullscreen .conversation-footnote{display:none}
+.phone-shell.chat-fullscreen .home-indicator{display:none}
+
+/* Album picker and image messages */
+.chat-gallery-picker{width:min(100%,420px)}
+.chat-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;max-height:48vh;overflow:auto}
+.chat-gallery-choice{min-width:0;padding:0;border:2px solid transparent;border-radius:12px;background:#f3efe7;overflow:hidden;text-align:left;color:var(--tp-charcoal)}
+.chat-gallery-choice img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.chat-gallery-choice span{display:block;padding:6px;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-gallery-choice.selected{border-color:var(--tp-taupe);box-shadow:0 0 0 2px rgba(156,145,141,.18)}
+.chat-gallery-send{width:100%}
+.chat-gallery-send:disabled{opacity:.4;cursor:not-allowed}
+.wechat-image-card{max-width:min(230px,65vw);overflow:hidden;border-radius:8px;background:#fff}
+.wechat-image-card img{display:block;width:100%;max-height:360px;object-fit:cover}

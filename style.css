@@ -585,3 +585,12 @@ html[data-theme="dark"] .offline-bonus-card button{color:#c2cad8}
 .face-lock-preview{width:100%;height:150px;border:1px dashed var(--line,#d8d9e0);border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--panel-soft,#f8f8f7);color:var(--muted,#888);font-size:12px}
 .face-lock-preview img{width:100%;height:100%;object-fit:contain}
 .face-lock-panel .tiny-note{display:block;line-height:1.65;margin-top:9px}
+
+.role-image-generator .face-lock-toggle-row{display:grid;gap:10px;margin:14px 0;padding:12px;border:1px solid var(--line,#e7e7e4);border-radius:12px;background:var(--panel-soft,#f8f8f6)}
+.role-image-generator .face-lock-toggle-row label{display:flex;align-items:center;gap:9px;font-size:12px}
+.role-image-generator .face-lock-toggle-row input{accent-color:var(--ink,#303746);width:16px;height:16px}
+.image-generation-status{min-height:20px;margin:10px 0;color:var(--muted,#888);font-size:11px;line-height:1.6}
+.generated-image-result{display:grid;gap:10px;margin-top:12px}
+.generated-image-result img{display:block;width:100%;max-height:520px;object-fit:contain;border-radius:12px;background:var(--panel-soft,#f8f8f6)}
+.generated-image-result small{font-size:11px;color:var(--muted,#888);line-height:1.6}
+.role-image-generator #generateRoleImage{width:100%;margin-top:12px}

@@ -538,3 +538,5 @@ html[data-theme="dark"] .offline-bonus-card button{color:#c2cad8}
 
 /* Cross-scene event linking */
 #offlineRelatedEvent{margin-top:5px}
+
+.event-link-badge{display:inline-flex;margin:7px 0 2px;padding:4px 8px;border-radius:99px;background:#f0f1f4;color:#6f7787;font-size:10px}html[data-theme="dark"] .event-link-badge{background:#343b48;color:#c2cad8}

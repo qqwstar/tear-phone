@@ -35,10 +35,12 @@ exports.handler=async(event)=>{
   const refs=Array.isArray(input.references)?input.references.slice(0,2):[],decoded=[];
   for(const ref of refs){const img=decodeImage(ref.data);if(!img)return json(400,{error:"参考照片格式不支持或文件过大，请重新上传 JPG、PNG 或 WebP 图片"});decoded.push({...img,kind:ref.kind==="user"?"user":"char"})}
   const size=["1024x1024","1536x1024","1024x1536"].includes(input.size)?input.size:"1024x1024";
+  const referenceGuide=decoded.length?"参考图身份顺序必须严格对应： "+decoded.map((img,index)=>"第 "+(index+1)+" 张参考图是 "+(img.kind==="char"?"Char（角色本人）":"User（用户本人）")+", 只用于对应人物身份，不要交换两个人的脸部特征。").join(" ") : "";
+  const guidedPrompt=[prompt,referenceGuide].filter(Boolean).join("\n");
   let response,data;
   if(provider==="gemini"){
    const url=endpointFor(base,"models/"+encodeURIComponent(model)+":generateContent");url.searchParams.set("key",key);
-   const parts=[{text:prompt.slice(0,12000)},...decoded.map(img=>({inlineData:{mimeType:img.mime,data:img.b64}}))];
+   const parts=[{text:guidedPrompt.slice(0,14000)},...decoded.flatMap((img,index)=>[{text:"接下来这张参考照片是 "+(img.kind==="char"?"Char（角色本人）":"User（用户本人）")+" 的身份参考，请勿与另一人物混淆。"}, {inlineData:{mimeType:img.mime,data:img.b64}}])];
    response=await fetch(url,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({contents:[{role:"user",parts}],generationConfig:{responseModalities:["TEXT","IMAGE"],imageConfig:{aspectRatio:aspect(size)}}})});
    data=await response.json().catch(()=>({}));
    if(!response.ok){const msg=data?.error?.message||("Gemini 返回 HTTP "+response.status);return json(400,{error:String(msg).slice(0,450),provider,referenceMode:decoded.length>0})}
@@ -47,9 +49,9 @@ exports.handler=async(event)=>{
    return resultImage(imagePart.inlineData.data,imagePart.inlineData.mimeType||"image/png",{provider,referenceMode:decoded.length>0,usedReferences:decoded.map(x=>x.kind)});
   }
   if(provider==="novelai"){
-   const dims=dimensions(size),parameters={width:dims.width,height:dims.height,n_samples:1,steps:28,scale:5,sampler:"k_euler_ancestral",noise_schedule:"karras",qualityToggle:true,sm:true,sm_dyn:true,negative_prompt:String(input.negativePrompt||"").slice(0,4000),prompt:prompt.slice(0,12000)};
+   const dims=dimensions(size),parameters={width:dims.width,height:dims.height,n_samples:1,steps:28,scale:5,sampler:"k_euler_ancestral",noise_schedule:"karras",qualityToggle:true,sm:true,sm_dyn:true,negative_prompt:String(input.negativePrompt||"").slice(0,4000),prompt:guidedPrompt.slice(0,14000)};
    if(decoded.length){const refStrength=Math.max(.3,Math.min(1,Number(input.referenceStrength)||.65));parameters.reference_image_multiple=decoded.map(x=>x.b64);parameters.reference_information_extracted_multiple=decoded.map(()=>0.7);parameters.reference_strength_multiple=decoded.map(()=>refStrength)}
-   response=await fetch(endpointFor(base,"ai/generate-image"),{method:"POST",headers:{"authorization":"Bearer "+key,"content-type":"application/json","accept":"application/json"},body:JSON.stringify({action:"generate",input:prompt.slice(0,12000),model,parameters})});
+   response=await fetch(endpointFor(base,"ai/generate-image"),{method:"POST",headers:{"authorization":"Bearer "+key,"content-type":"application/json","accept":"application/json"},body:JSON.stringify({action:"generate",input:guidedPrompt.slice(0,14000),model,parameters})});
    if(!response.ok){const err=await response.json().catch(()=>({}));return json(400,{error:String(err?.message||err?.detail||("NovelAI 返回 HTTP "+response.status)).slice(0,450),provider,referenceMode:decoded.length>0})}
    data=await response.json().catch(()=>({}));
    const image=data?.images?.[0]?.image;

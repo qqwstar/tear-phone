@@ -306,3 +306,5 @@ body{background:#aeb4c1}
 .tutorial-section:before{content:"";position:absolute;left:0;top:17px;bottom:17px;width:2px;border-radius:2px;background:#aeb4c1}
 .tutorial-section p{font-size:11px;line-height:1.9;color:#626879;margin:8px 0 0}
 #memoryContext,#memoryEmotion{margin-top:6px}
+
+.memory-entry-actions{display:flex;gap:14px;border-top:1px solid #ececf0;margin-top:10px;padding-top:8px}

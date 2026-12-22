@@ -277,3 +277,20 @@ body{background:#aeb4c1}
 
 /* Multi-site API connection manager */
 .api-model-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.api-model-row .field{min-width:0}.api-form-actions,.api-site-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.api-form-actions .action-button{flex:1}.api-site-card{display:grid;gap:8px}.api-site-card>p{margin:0;overflow-wrap:anywhere;font-size:10px;color:#77788a}.api-site-card>small{overflow-wrap:anywhere}.api-site-actions{border-top:1px solid #e5e5eb;padding-top:8px}.api-site-actions .text-button{padding:5px 2px;font-size:10px}
+
+
+/* Announcement refresh: clean white surface and true black typography */
+.update-overlay{background:rgba(255,255,255,.84);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.update-card{background:#fff;border:1px solid #ededed;color:#000;box-shadow:0 22px 70px rgba(0,0,0,.12)}
+.update-kicker,.update-version,.update-date,.update-section-title,.update-list b,.update-list span,.update-footnote,.update-card h2{color:#000!important}
+.update-icon{background:#f4f4f4;color:#000}
+.update-divider{background:#e8e8e8}
+.update-list li:before{background:#111}
+.update-enter{background:#000;color:#fff}
+.update-enter:hover{background:#222}
+.chat-api-picker{display:flex;flex-direction:column;gap:4px;min-width:125px;max-width:155px;margin-left:auto}
+.chat-api-picker>span{font-size:9px;color:#77788a}
+.chat-api-picker .field{height:31px;min-width:0;margin:0;padding:5px 8px;font-size:10px;border-radius:9px}
+.conversation-top .role-more{flex:none}
+.send-round:disabled{opacity:.55;cursor:wait}
+@media(max-width:380px){.chat-api-picker{max-width:112px}.chat-api-picker .field{font-size:9px}}

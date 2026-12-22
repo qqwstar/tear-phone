@@ -361,3 +361,13 @@ body{background:#aeb4c1}
 .recall-peek-card{width:min(90vw,360px);padding:22px}
 .recall-peek-card h2{margin:8px 0 14px;color:#303746;font-size:18px}
 .recall-peek-copy{padding:14px;background:#f1f1f5;border:1px solid #e0e1e8;border-radius:12px;color:#41495b;font-size:13px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere;max-height:45vh;overflow:auto}
+
+
+/* In-conversation message search */
+.chat-message-search{flex:none;display:flex;align-items:center;gap:8px;padding:8px 14px;background:#eeedf1;border-bottom:1px solid #d8d8e0}
+.chat-message-search>.field{flex:1;min-width:0;height:34px;margin:0;padding:7px 11px;border-radius:10px;font-size:11px}
+.chat-search-nav{display:flex;align-items:center;gap:5px;flex:none}
+.chat-search-nav span{max-width:76px;color:#858a98;font-size:9px;white-space:nowrap}
+.chat-search-nav button{width:27px;height:27px;border:1px solid #d8d8e0;border-radius:8px;background:#f8f7fa;color:#4c566c;font-size:13px;cursor:pointer}
+.message-row[hidden]{display:none!important}
+.message-row.chat-search-current{outline:2px solid #9ba8c0;outline-offset:3px;border-radius:9px;background:#e8eaf0}

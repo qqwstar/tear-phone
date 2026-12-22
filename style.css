@@ -552,3 +552,16 @@ html[data-theme="dark"] .offline-bonus-card button{color:#c2cad8}
 .typing-dots i:nth-child(2){animation-delay:.15s}
 .typing-dots i:nth-child(3){animation-delay:.3s}
 @keyframes chatTypingPulse{0%,60%,100%{transform:translateY(0);opacity:.42}30%{transform:translateY(-3px);opacity:1}}
+
+/* Calls and red packet cards */
+.wechat-red-packet{width:min(238px,72vw);background:#f5a04b;color:#fff;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px #9c5a2420}
+.red-packet-main{display:flex;align-items:center;gap:12px;padding:15px 13px;background:linear-gradient(135deg,#f4a24c,#e98237)}
+.red-packet-main>span{font-size:29px}.red-packet-main b{display:block;font-size:12px}.red-packet-main small{display:block;margin-top:4px;font-size:10px;opacity:.88}
+.red-packet-foot{padding:6px 12px;background:#fff9f2;color:#a66b3d;font-size:9px}
+.wechat-red-packet .transfer-accept{display:block;width:100%;border:0;border-radius:0;background:#fff7ed;color:#a65e2d;padding:9px;font-size:11px}
+.call-card{text-align:center;max-width:360px;background:#f7f7f5}
+.call-avatar{width:84px;height:84px;border-radius:50%;overflow:hidden;margin:20px auto 12px;background:#e7e7e3;display:grid;place-items:center;font-size:30px;color:#888}
+.call-avatar img{width:100%;height:100%;object-fit:cover}
+.call-card video{width:100%;max-height:260px;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:#202126;margin:12px 0}
+.call-wave{padding:36px 0;font-size:25px;letter-spacing:8px;color:#96968f}
+.call-card .tiny-note{display:block;line-height:1.7;margin:12px 4px 18px}

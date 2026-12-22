@@ -521,3 +521,16 @@ html[data-theme="dark"] .life-entry-foot{border-color:#3a404c}
 html[data-theme="dark"] .toast{background:#e6e8ee;color:#20232b}
 html[data-theme="dark"] .home-indicator{background:#d7dae2}
 @media(prefers-reduced-motion:no-preference){.phone-shell,.app-screen,.wallpaper{transition:background-color .22s ease,color .22s ease}}
+
+
+/* Separate offline side-story card inside chat */
+.offline-bonus-card{width:min(88%,520px);margin:14px auto 18px;padding:17px 17px 14px;background:linear-gradient(145deg,#f7f7f8,#fff);border:1px solid #e5e5e8;border-radius:13px;color:#30333b;box-shadow:0 4px 18px #2025360a}
+.offline-bonus-kicker{font-size:9px;letter-spacing:2px;color:#9699a4;margin-bottom:9px}
+.offline-bonus-card>b{display:block;font-size:14px;font-weight:600;margin-bottom:9px}
+.offline-bonus-card p{font-size:12px;line-height:1.85;white-space:pre-wrap;margin:0 0 12px;color:#555b67}
+.offline-bonus-card small{display:block;font-size:9px;color:#999da7;padding-top:10px;border-top:1px solid #ececf0}
+.offline-bonus-card button{display:block;margin:11px 0 0 auto;border:0;background:transparent;color:#596477;font-size:10px;padding:5px 0;cursor:pointer}
+html[data-theme="dark"] .offline-bonus-card{background:linear-gradient(145deg,#2b303b,#242933);border-color:#424957;color:#e7e9ef;box-shadow:none}
+html[data-theme="dark"] .offline-bonus-card p{color:#c3c8d2}
+html[data-theme="dark"] .offline-bonus-card small{border-color:#414856;color:#9da5b4}
+html[data-theme="dark"] .offline-bonus-card button{color:#c2cad8}

@@ -308,3 +308,12 @@ body{background:#aeb4c1}
 #memoryContext,#memoryEmotion{margin-top:6px}
 
 .memory-entry-actions{display:flex;gap:14px;border-top:1px solid #ececf0;margin-top:10px;padding-top:8px}
+
+/* WeChat-like conversation rhythm: compact square bubbles and grouped turns. */
+.conversation-body{background:#f5f5f3}
+.message-row{margin:7px 9px;gap:8px}
+.message-row.is-grouped{margin-top:3px}
+.message-avatar-spacer{visibility:hidden}
+.message-time{margin:18px 0 12px;color:#aaa;font-size:10px}
+.wechat-bubble{padding:9px 12px;border-radius:4px 8px 8px 8px;font-size:13px;line-height:1.65;box-shadow:0 1px 1px #00000008}
+.message-row.mine .wechat-bubble{border-radius:8px 4px 8px 8px;background:#a9e887}

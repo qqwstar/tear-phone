@@ -317,3 +317,16 @@ body{background:#aeb4c1}
 .message-time{margin:18px 0 12px;color:#aaa;font-size:10px}
 .wechat-bubble{padding:9px 12px;border-radius:4px 8px 8px 8px;font-size:13px;line-height:1.65;box-shadow:0 1px 1px #00000008}
 .message-row.mine .wechat-bubble{border-radius:8px 4px 8px 8px;background:#a9e887}
+
+.message-row{align-items:flex-start;margin:9px 9px 13px;gap:8px}
+.message-avatar{flex:0 0 30px;width:30px;height:30px;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#e7e9ee;color:#596174;font-size:10px}
+.message-avatar img{width:100%;height:100%;object-fit:cover}
+.message-actions{display:flex;gap:12px;margin:4px 0 0 2px;opacity:.9}
+.message-action{border:0;background:transparent;color:#8a8e99;font-size:10px;padding:3px 0;cursor:pointer}
+.message-action.is-favorite{color:#a58a50}
+.quote-preview{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;margin:0 10px 7px;background:#f0f1f3;border-left:3px solid #9da7ba;border-radius:4px}
+.quote-preview small,.quoted-message small{font-size:10px;color:#7d8493}
+.quote-preview p,.quoted-message p{font-size:11px;color:#626879;margin:3px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:230px}
+.quote-preview button{border:0;background:transparent;color:#8b8f99;font-size:20px}
+.quoted-message{padding:6px 8px;margin-bottom:7px;background:#00000008;border-left:2px solid #aeb4c1;border-radius:3px}
+.favorite-list{display:grid;gap:10px}.favorite-entry{padding:12px;border:1px solid #ececf0;border-radius:10px;background:#fff}.favorite-entry-head,.favorite-entry-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}.favorite-entry-head small{color:#969ba6;font-size:10px}.favorite-entry p{font-size:12px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}.favorite-entry-actions{justify-content:flex-start;border-top:1px solid #f0f0f2;padding-top:8px}.message-highlight{outline:2px solid #b6a47d;outline-offset:3px;border-radius:8px}

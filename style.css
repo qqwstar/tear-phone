@@ -294,3 +294,7 @@ body{background:#aeb4c1}
 .conversation-top .role-more{flex:none}
 .send-round:disabled{opacity:.55;cursor:wait}
 @media(max-width:380px){.chat-api-picker{max-width:112px}.chat-api-picker .field{font-size:9px}}
+
+
+/* Memory workbench search */
+.memory-search{margin:10px 0 8px}.memory-entry[hidden]{display:none!important}

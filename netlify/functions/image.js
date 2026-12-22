@@ -48,7 +48,7 @@ exports.handler=async(event)=>{
   }
   if(provider==="novelai"){
    const dims=dimensions(size),parameters={width:dims.width,height:dims.height,n_samples:1,steps:28,scale:5,sampler:"k_euler_ancestral",noise_schedule:"karras",qualityToggle:true,sm:true,sm_dyn:true,negative_prompt:String(input.negativePrompt||"").slice(0,4000),prompt:prompt.slice(0,12000)};
-   if(decoded.length){parameters.reference_image_multiple=decoded.map(x=>x.b64);parameters.reference_information_extracted_multiple=decoded.map(()=>0.7);parameters.reference_strength_multiple=decoded.map(()=>0.6)}
+   if(decoded.length){const refStrength=Math.max(.3,Math.min(1,Number(input.referenceStrength)||.65));parameters.reference_image_multiple=decoded.map(x=>x.b64);parameters.reference_information_extracted_multiple=decoded.map(()=>0.7);parameters.reference_strength_multiple=decoded.map(()=>refStrength)}
    response=await fetch(endpointFor(base,"ai/generate-image"),{method:"POST",headers:{"authorization":"Bearer "+key,"content-type":"application/json","accept":"application/json"},body:JSON.stringify({action:"generate",input:prompt.slice(0,12000),model,parameters})});
    if(!response.ok){const err=await response.json().catch(()=>({}));return json(400,{error:String(err?.message||err?.detail||("NovelAI 返回 HTTP "+response.status)).slice(0,450),provider,referenceMode:decoded.length>0})}
    data=await response.json().catch(()=>({}));

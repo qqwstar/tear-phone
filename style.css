@@ -330,3 +330,13 @@ body{background:#aeb4c1}
 .quote-preview button{border:0;background:transparent;color:#8b8f99;font-size:20px}
 .quoted-message{padding:6px 8px;margin-bottom:7px;background:#00000008;border-left:2px solid #aeb4c1;border-radius:3px}
 .favorite-list{display:grid;gap:10px}.favorite-entry{padding:12px;border:1px solid #ececf0;border-radius:10px;background:#fff}.favorite-entry-head,.favorite-entry-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}.favorite-entry-head small{color:#969ba6;font-size:10px}.favorite-entry p{font-size:12px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}.favorite-entry-actions{justify-content:flex-start;border-top:1px solid #f0f0f2;padding-top:8px}.message-highlight{outline:2px solid #b6a47d;outline-offset:3px;border-radius:8px}
+
+
+/* Message long-press actions */
+.message-menu-overlay{z-index:120}
+.message-action-card{width:min(92vw,390px);max-height:82vh;overflow:auto}
+.message-menu-preview{padding:11px 12px;margin:12px 0;background:#f0f1f4;border-radius:10px;color:#596174;font-size:12px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;max-height:110px;overflow:auto}
+.message-menu-actions{display:grid;gap:7px;margin:12px 0}
+.message-menu-button{width:100%;padding:12px 13px;border:1px solid #e2e3e9;border-radius:10px;background:#f8f8fa;color:#303746;text-align:left;font-size:12px;cursor:pointer}
+.message-menu-button:active{background:#e9eaf0}
+.message-menu-note{display:block;color:#898d9a;font-size:10px;line-height:1.7}

@@ -371,3 +371,17 @@ body{background:#aeb4c1}
 .chat-search-nav button{width:27px;height:27px;border:1px solid #d8d8e0;border-radius:8px;background:#f8f7fa;color:#4c566c;font-size:13px;cursor:pointer}
 .message-row[hidden]{display:none!important}
 .message-row.chat-search-current{outline:2px solid #9ba8c0;outline-offset:3px;border-radius:9px;background:#e8eaf0}
+
+
+/* 1.2.13 message reactions and important pins */
+.chat-pinned-strip{flex:none;display:flex;align-items:center;gap:7px;padding:7px 12px;overflow-x:auto;background:#f4f3f7;border-bottom:1px solid #dedfe7;scrollbar-width:none}
+.chat-pinned-strip>span{flex:none;font-size:10px;color:#77788a;font-weight:600}
+.chat-pinned-strip button{flex:none;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:5px 9px;border:1px solid #d9dbe4;border-radius:8px;background:#fff;color:#50596c;font-size:10px}
+.message-reactions{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0 1px 2px}
+.message-reaction{display:inline-flex;align-items:center;gap:3px;padding:3px 7px;border:1px solid #e2e3e9;border-radius:12px;background:#fff;color:#596174;font-size:12px}
+.message-reaction small{font-size:9px;color:#8c91a0}
+.reaction-picker-card{width:min(90vw,340px);padding:22px}
+.reaction-picker-card h2{margin:8px 0 16px;font-size:17px;color:#303746}
+.reaction-picker-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.reaction-picker-grid button{height:54px;border:1px solid #e1e2e9;border-radius:13px;background:#f8f7fa;font-size:25px}
+.reaction-picker-grid button:active{background:#e8eaf0;transform:scale(.96)}

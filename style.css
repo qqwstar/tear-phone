@@ -352,3 +352,12 @@ body{background:#aeb4c1}
 .role-recall-panel h3{margin:4px 0 8px;color:#303746;font-size:16px}
 .role-recall-panel>p{color:#858a98;font-size:12px;line-height:1.8;margin:0 0 14px}
 .message-recall-notice{align-self:center;margin:5px 0 8px;padding:6px 12px;border-radius:7px;background:#f1f1f4;color:#9295a0;font-size:11px;line-height:1.5}
+
+
+/* Private peek for naturally recalled messages */
+.message-recall-notice{border:0;cursor:pointer;font:inherit}
+.message-recall-notice small{font-size:9px;color:#a0a3ad}
+.message-recall-notice:disabled{cursor:default;opacity:.8}
+.recall-peek-card{width:min(90vw,360px);padding:22px}
+.recall-peek-card h2{margin:8px 0 14px;color:#303746;font-size:18px}
+.recall-peek-copy{padding:14px;background:#f1f1f5;border:1px solid #e0e1e8;border-radius:12px;color:#41495b;font-size:13px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere;max-height:45vh;overflow:auto}

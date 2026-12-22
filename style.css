@@ -340,3 +340,15 @@ body{background:#aeb4c1}
 .message-menu-button{width:100%;padding:12px 13px;border:1px solid #e2e3e9;border-radius:10px;background:#f8f8fa;color:#303746;text-align:left;font-size:12px;cursor:pointer}
 .message-menu-button:active{background:#e9eaf0}
 .message-menu-note{display:block;color:#898d9a;font-size:10px;line-height:1.7}
+
+
+/* Dedicated character settings and natural recall */
+.role-settings-page{padding:4px 2px 28px;overflow-y:auto;max-height:100%;display:grid;gap:14px}
+.role-settings-page>.text-button{justify-self:start;margin-bottom:4px}
+.role-settings-page>.app-eyebrow{margin-top:8px}
+.role-settings-page>h2{margin:-8px 0 0;font-size:23px;color:#303746}
+.role-settings-subtitle{margin:-8px 0 4px;color:#858a98;font-size:12px}
+.role-settings-page .panel{padding:16px}
+.role-recall-panel h3{margin:4px 0 8px;color:#303746;font-size:16px}
+.role-recall-panel>p{color:#858a98;font-size:12px;line-height:1.8;margin:0 0 14px}
+.message-recall-notice{align-self:center;margin:5px 0 8px;padding:6px 12px;border-radius:7px;background:#f1f1f4;color:#9295a0;font-size:11px;line-height:1.5}

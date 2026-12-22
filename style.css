@@ -534,3 +534,7 @@ html[data-theme="dark"] .offline-bonus-card{background:linear-gradient(145deg,#2
 html[data-theme="dark"] .offline-bonus-card p{color:#c3c8d2}
 html[data-theme="dark"] .offline-bonus-card small{border-color:#414856;color:#9da5b4}
 html[data-theme="dark"] .offline-bonus-card button{color:#c2cad8}
+
+
+/* Cross-scene event linking */
+#offlineRelatedEvent{margin-top:5px}

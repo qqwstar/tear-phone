@@ -474,3 +474,50 @@ body{background:#aeb4c1}
 .beautify-module-row>div{display:flex;gap:5px}.beautify-module-row button{width:27px;height:25px;border:1px solid #e5e5e5;border-radius:6px;background:#fff;color:#333}.beautify-module-row button:disabled{opacity:.25}
 .beautify-preview-stats,.beautify-preview-actions{padding:11px 15px;border-bottom:1px solid #eee;font-size:9px;color:var(--preview-heart-muted)}
 .beautify-preview-actions{display:flex;justify-content:center;gap:20px;color:var(--preview-heart-ink)}
+
+
+/* Moon Haze day/night appearance */
+:root{color-scheme:light}
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"] body{background:#111319;color:#e7e8ed}
+html[data-theme="dark"] .phone-shell{background:#191c23;color:#e7e8ed;box-shadow:0 24px 80px #0008,0 0 0 8px #252832}
+html[data-theme="dark"] .wallpaper{background:linear-gradient(145deg,#222631,#191c25 65%,#141720)}
+html[data-theme="dark"] .status-bar{color:#e4e6ed}
+html[data-theme="dark"] .battery i{background:#e4e6ed}
+html[data-theme="dark"] .date-widget{border-color:#343844}
+html[data-theme="dark"] .date-line,html[data-theme="dark"] .date-widget p{color:#9da3b2}
+html[data-theme="dark"] .widget-title,html[data-theme="dark"] .app-label{color:#e1e3e9}
+html[data-theme="dark"] .icon-tile{background:#282d38;color:#c6cad5;border-color:#383e4b;box-shadow:none}
+html[data-theme="dark"] .dock{background:#252a34e8;border-color:#373d49}
+html[data-theme="dark"] .dock-app{background:#343a47;color:#e2e5ec}
+html[data-theme="dark"] .app-screen{background:#191c23;color:#e7e8ed}
+html[data-theme="dark"] .app-topbar{border-color:#343844}
+html[data-theme="dark"] .app-eyebrow{color:#8f96a7}
+html[data-theme="dark"] .app-topbar h1,html[data-theme="dark"] .panel h2,html[data-theme="dark"] .panel b{color:#e7e8ed}
+html[data-theme="dark"] .back-button,html[data-theme="dark"] .home-button{background:#303642;color:#e4e6ed}
+html[data-theme="dark"] .panel,html[data-theme="dark"] .beautify-hero,html[data-theme="dark"] .beautify-editor{background:#222630;border-color:#363c49;color:#e5e7ed}
+html[data-theme="dark"] .panel p,html[data-theme="dark"] .hint-panel p,html[data-theme="dark"] .beautify-hero p{color:#a3a9b7}
+html[data-theme="dark"] .field,html[data-theme="dark"] textarea,html[data-theme="dark"] input:not([type="checkbox"]):not([type="range"]):not([type="color"]):not([type="file"]),html[data-theme="dark"] select{background:#292e39;color:#e7e8ed;border-color:#414856}
+html[data-theme="dark"] .action-button.secondary,html[data-theme="dark"] .upload-button{background:#343b48;color:#e5e7ed}
+html[data-theme="dark"] .hint-panel,html[data-theme="dark"] .empty-card,html[data-theme="dark"] .empty{background:#252a34;border-color:#3a404c;color:#aab0bd}
+html[data-theme="dark"] .saved-row,html[data-theme="dark"] .app-topbar,html[data-theme="dark"] .beautify-control,html[data-theme="dark"] .beautify-range{border-color:#383e49;color:#cbd0da}
+html[data-theme="dark"] .beautify-preview-wrap{background:#171a21;border-color:#353b47}
+html[data-theme="dark"] .beautify-device-preview{border-color:#444b59}
+html[data-theme="dark"] .conversation-body{background:#20242d}
+html[data-theme="dark"] .conversation-person small,html[data-theme="dark"] .chat-head small{color:#a0a7b6}
+html[data-theme="dark"] .chat-head{border-color:#3a404c}
+html[data-theme="dark"] .chat-compose,html[data-theme="dark"] .chat-input-wrap{background:#252a34;border-color:#3c4350}
+html[data-theme="dark"] .chat-compose input,html[data-theme="dark"] .chat-compose textarea{background:#303642;color:#f0f1f5}
+html[data-theme="dark"] .message-row:not(.mine) .wechat-bubble{background:#343a46;color:#eef0f4}
+html[data-theme="dark"] .message-row.mine .wechat-bubble{color:#172018}
+html[data-theme="dark"] .empathy-hero,html[data-theme="dark"] .life-hero{background:linear-gradient(145deg,#282e39,#20242d)}
+html[data-theme="dark"] .empathy-nav{background:#252a34ed;border-color:#3a414e}
+html[data-theme="dark"] .empathy-nav a{color:#b3bac8}
+html[data-theme="dark"] .empathy-nav a:focus,html[data-theme="dark"] .empathy-nav a:hover{background:#343b48;color:#fff}
+html[data-theme="dark"] .empathy-current-activity,html[data-theme="dark"] .empathy-section-heading h2,html[data-theme="dark"] .empathy-event b{color:#e3e6ed}
+html[data-theme="dark"] .life-entry,html[data-theme="dark"] .empathy-event{background:#252a34;border-color:#3a404c}
+html[data-theme="dark"] .life-entry h3,html[data-theme="dark"] .life-entry p,html[data-theme="dark"] .empathy-event p{color:#c3c8d2}
+html[data-theme="dark"] .life-entry-foot{border-color:#3a404c}
+html[data-theme="dark"] .toast{background:#e6e8ee;color:#20232b}
+html[data-theme="dark"] .home-indicator{background:#d7dae2}
+@media(prefers-reduced-motion:no-preference){.phone-shell,.app-screen,.wallpaper{transition:background-color .22s ease,color .22s ease}}

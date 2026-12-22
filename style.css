@@ -298,3 +298,11 @@ body{background:#aeb4c1}
 
 /* Memory workbench search */
 .memory-search{margin:10px 0 8px}.memory-entry[hidden]{display:none!important}
+
+/* 1.2.6 settings sections and in-app guide */
+.settings-section{margin-bottom:14px}
+.settings-section .memory-kicker{letter-spacing:1.5px}
+.tutorial-section{position:relative;padding-left:17px}
+.tutorial-section:before{content:"";position:absolute;left:0;top:17px;bottom:17px;width:2px;border-radius:2px;background:#aeb4c1}
+.tutorial-section p{font-size:11px;line-height:1.9;color:#626879;margin:8px 0 0}
+#memoryContext,#memoryEmotion{margin-top:6px}

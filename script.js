@@ -76,15 +76,15 @@ async function autoExtractMemories(roleId,site){
   const data=await response.json(),raw=String(data.reply||'').replace(/^\s*\`\`\`(?:json)?/i,'').replace(/\`\`\`\s*$/,'').trim();
   const parsed=JSON.parse(raw),items=Array.isArray(parsed)?parsed:(parsed.memories||[]);
   if(!Array.isArray(items))return;
-  const memories=get('dear-memories',[]),existing=new Set(memories.filter(x=>x.roleId===roleId).map(x=>String(x.content||'').replace(/\s+/g,' ').toLowerCase()));
+  const memories=get('dear-memories',[]),existing=memories.filter(x=>x.roleId===roleId).map(x=>x.content||'');
   let added=0;
   const maxItems=Math.max(1,Math.min(5,Number(get('dear-memory-extract-batch',3))||3));
   for(const item of items.slice(0,maxItems)){
    const content=String(item.content||'').trim().slice(0,600),normalized=content.replace(/\s+/g,' ').toLowerCase();
-   if(!content||content.length<2||existing.has(normalized))continue;
+   if(!content||content.length<2||existing.some(old=>memoryIsDuplicate(content,old)))continue;
    const category=['fact','promise','event','preference','boundary'].includes(item.category)?item.category:'fact';
    memories.push({id:'mem-ai-'+Date.now()+'-'+added,roleId,content,keywords:Array.isArray(item.keywords)?item.keywords.map(x=>String(x).trim()).filter(Boolean).slice(0,8):[],category,importance:Math.max(1,Math.min(3,Number(item.importance)||1)),pinned:Number(item.importance)>=3,createdAt:Date.now(),updatedAt:Date.now(),source:'ai'});
-   existing.add(normalized);added++;
+   existing.push(content);added++;
   }
   if(added)put('dear-memories',memories);
  }catch(_){}
@@ -140,12 +140,14 @@ function lorebookPage(){
  if(!roles.length)return '<section class="panel"><h2>先创建一个角色</h2><p>世界书需要绑定到具体角色。</p><button class="action-button" data-action="new-role">创建角色</button></section>';
  return '<section class="panel"><div class="memory-kicker">WORLD BUILDING</div><h2>世界书</h2><p>保存世界观、人物关系、地点、规则与触发关键词。每次对话会按当前话题匹配关键词，并把相关设定注入模型上下文。</p><label class="field-label">绑定角色</label><select class="field" id="loreRoleSelect">'+roleOptions(id)+'</select></section><section class="panel"><h2>新增设定条目</h2><label class="field-label">条目名称</label><input class="field" id="loreTitle" maxlength="80" placeholder="例如：雾港市 / 两人的初遇"><label class="field-label">触发关键词（用逗号分隔）</label><input class="field" id="loreKeywords" maxlength="300" placeholder="雾港, 港口, 初遇"><label class="field-label">设定内容</label><textarea class="field" id="loreContent" rows="4" maxlength="4000" placeholder="写下这条设定的具体内容……"></textarea><label class="check-line"><input type="checkbox" id="loreEnabled" checked> 启用此条目</label><button class="action-button" id="addLore" data-role-id="'+esc(id)+'">保存世界书条目</button></section><section class="panel"><h2>已保存设定 · '+entries.length+'</h2><div class="memory-list">'+(entries.length?entries.sort((a,b)=>b.updatedAt-a.updatedAt).map(x=>'<article class="memory-entry"><div class="row-between"><b>'+esc(x.title)+'</b><button class="text-button" data-delete-lore="'+x.id+'">删除</button></div><small>关键词：'+esc(x.keywords.join('、')||'无')+' · '+(x.enabled?'已启用':'已停用')+'</small><p>'+esc(x.content)+'</p></article>').join(''):'<div class="empty-card">世界还是空白的，从第一条设定开始构建吧。</div>')+'</div></section>';
 }
+function memoryTextKey(value){return String(value||'').toLowerCase().replace(/[\\s，。！？、；：,.!?;:'"“”‘’（）()【】\\[\\]{}]/g,'')}
+function memoryIsDuplicate(value,existing){const a=memoryTextKey(value),b=memoryTextKey(existing);if(!a||!b)return false;if(a===b)return true;const short=a.length<=b.length?a:b,long=a.length<=b.length?b:a;return short.length>=10&&long.includes(short)&&short.length/long.length>=.78}
 function memoryRelevanceScore(item,message){
  const text=String(message||'').toLowerCase(),content=String(item.content||'').toLowerCase(),keywords=Array.isArray(item.keywords)?item.keywords:[];
  let score=(item.pinned?70:0)+(Number(item.importance)||1)*9;
  if(!text)return score+(item.category==='boundary'?12:0);
  keywords.forEach(k=>{if(k&&text.includes(String(k).toLowerCase()))score+=30});
- const terms=content.match(/[\\u4e00-\\u9fff]{2,}|[a-z0-9]{3,}/gi)||[];
+ const terms=content.match(/[\u4e00-\u9fff]{2,}|[a-z0-9]{3,}/gi)||[];
  terms.forEach(t=>{if(text.includes(t))score+=Math.min(9,t.length*1.5)});
  if(content.length>=8&&text.includes(content.slice(0,Math.min(12,content.length))))score+=12;
  score+=({boundary:18,promise:15,preference:11,event:7,fact:5}[item.category]||0);
@@ -163,7 +165,7 @@ function buildCompanionPrompt(roleId,latestMessage=''){
  const rel=get('dear-relations',{})[roleId]||{affection:0,trust:0,intimacy:0,conflict:0,pace:'slow',temperament:'natural'};
  const recent=get('dear-chat-messages',[]).filter(x=>x.roleId===roleId).slice(-14);
  const stories=get('dear-offline-stories',[]).filter(x=>x.roleId===roleId).sort((a,b)=>(b.updatedAt||b.createdAt)-(a.updatedAt||a.createdAt)).slice(0,3);
- const diaries=get('dear-diaries',[]).filter(x=>x.roleId===roleId&&!x.private&&(x.author==='char'||x.author==='user')).sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,3);
+ const diaries=get('dear-diaries',[]).filter(x=>!x.private&&(x.author==='char'||x.author==='user')).sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,3);
  const recentText=recent.map(x=>(x.who==='user'?'User':'Char')+'：'+String(x.text|| (x.type==='image'?'[发送图片]':'[特殊消息]')).slice(0,420)).join('\n');
  const memoryText=memories.map(x=>'- ['+(x.pinned?'核心记忆':'长期记忆')+'/'+(x.category||'未分类')+'/重要度'+(x.importance||1)+'/检索分'+x._score+'] '+String(x.content||'').slice(0,650)+(x.keywords?.length?'（关键词：'+x.keywords.join('、')+'）':'')).join('\n');
  const loreText=lore.map(x=>'- '+x.title+'（关键词：'+(x.keywords||[]).join('、')+'）'+String(x.content||'').slice(0,900)).join('\n');
@@ -204,7 +206,7 @@ function applyWallpaper(data){$('wallpaper').style.backgroundImage=`url("${data}
 function readImage(file,maxMB,cb){if(!file?.type.startsWith('image/'))return notify('请选择图片文件');if(file.size>maxMB*1024*1024)return notify(`图片请小于 ${maxMB}MB`);const r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(file)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-app]');if(b){openApp(b.dataset.app);return}const chatOpen=e.target.closest('[data-open-chat]');if(chatOpen){activeChatId=chatOpen.dataset.openChat;openApp('chat');return}const pinChat=e.target.closest('[data-pin-chat]');if(pinChat){const rs=get('dear-characters',[]),r=rs.find(x=>x.id===pinChat.dataset.pinChat);if(r){r.pinned=!r.pinned;put('dear-characters',rs);openApp('chat')}return}if(['backButton','homeButton'].includes(e.target.id)){closeApp();return}
 
-if(e.target.id==='addMemory'){const id=e.target.dataset.roleId,content=$('memoryContent').value.trim();if(!content)return notify('先写下要记住的内容');const a=get('dear-memories',[]),normalized=content.replace(/\s+/g,' ').toLowerCase();if(a.some(x=>x.roleId===id&&String(x.content||'').replace(/\s+/g,' ').toLowerCase()===normalized))return notify('这条记忆已经存在，避免重复保存');const keywords=$('memoryKeywords').value.split(/[,，、]/).map(x=>x.trim()).filter(Boolean).slice(0,12);a.push({id:'mem-'+Date.now(),roleId:id,content,keywords,category:$('memoryCategory').value,importance:Number($('memoryImportance').value),pinned:$('memoryPinned').checked,createdAt:Date.now(),updatedAt:Date.now(),source:'manual'});if(!put('dear-memories',a))return notify('本地空间不足，未保存');put('dear-active-memory-role',id);openApp('memory');notify('记忆已保存')}
+if(e.target.id==='addMemory'){const id=e.target.dataset.roleId,content=$('memoryContent').value.trim();if(!content)return notify('先写下要记住的内容');const a=get('dear-memories',[]),normalized=content.replace(/\s+/g,' ').toLowerCase();if(a.some(x=>x.roleId===id&&memoryIsDuplicate(content,x.content)))return notify('这条记忆已经存在或内容相近，避免重复保存');const keywords=$('memoryKeywords').value.split(/[,，、]/).map(x=>x.trim()).filter(Boolean).slice(0,12);a.push({id:'mem-'+Date.now(),roleId:id,content,keywords,category:$('memoryCategory').value,importance:Number($('memoryImportance').value),pinned:$('memoryPinned').checked,createdAt:Date.now(),updatedAt:Date.now(),source:'manual'});if(!put('dear-memories',a))return notify('本地空间不足，未保存');put('dear-active-memory-role',id);openApp('memory');notify('记忆已保存')}
 if(e.target.dataset.editMemory){const a=get('dear-memories',[]),x=a.find(v=>String(v.id)===e.target.dataset.editMemory);if(!x)return;const next=prompt('编辑记忆内容',x.content);if(next===null)return;if(!next.trim())return notify('记忆内容不能为空');x.content=next.trim();x.updatedAt=Date.now();put('dear-memories',a);openApp('memory');notify('记忆已更新')}
 if(e.target.dataset.deleteMemory){const a=get('dear-memories',[]).filter(x=>String(x.id)!==e.target.dataset.deleteMemory);put('dear-memories',a);openApp('memory');notify('记忆已删除')}
 if(e.target.id==='saveRelation'){const id=e.target.dataset.roleId,all=get('dear-relations',{}),r=all[id]||{affection:0,trust:0,intimacy:0,conflict:0};r.pace=$('relationPace').value;r.temperament=$('relationTemperament').value;all[id]=r;put('dear-relations',all);notify('关系偏好已保存')}

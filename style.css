@@ -594,3 +594,7 @@ html[data-theme="dark"] .offline-bonus-card button{color:#c2cad8}
 .generated-image-result img{display:block;width:100%;max-height:520px;object-fit:contain;border-radius:12px;background:var(--panel-soft,#f8f8f6)}
 .generated-image-result small{font-size:11px;color:var(--muted,#888);line-height:1.6}
 .role-image-generator #generateRoleImage{width:100%;margin-top:12px}
+
+.role-image-generator input[type="range"]{appearance:none;height:5px;padding:0;margin:10px 0 14px;border:0;border-radius:99px;background:var(--line,#dedfe4);accent-color:var(--ink,#303746)}
+.role-image-generator input[type="range"]::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border-radius:50%;background:var(--ink,#303746);border:3px solid var(--panel,#fff);box-shadow:0 0 0 1px var(--line,#dedfe4)}
+.role-image-generator input[type="range"]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--ink,#303746);border:3px solid var(--panel,#fff);box-shadow:0 0 0 1px var(--line,#dedfe4)}

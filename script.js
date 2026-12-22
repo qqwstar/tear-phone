@@ -292,7 +292,7 @@ function buildCompanionPrompt(roleId,latestMessage=''){
  const recentText=recent.map(x=>(x.who==='user'?'User':'Char')+'：'+String(x.text|| (x.type==='image'?'[发送图片]':'[特殊消息]')).slice(0,420)).join('\n');
  const reactionTargets=recent.filter(x=>x.who==='user'&&(!x.type||x.type==='text')).slice(-8).map(x=>({id:String(x.id),text:String(x.text||'').slice(0,100)}));
  const lifeState=get('dear-character-states',{})[roleId]||{mood:'平常',activity:'没有特别记录',energy:70,reason:'初始状态'};
- const memoryText=memories.map(x=>'- ['+(x.pinned?'核心记忆':'长期记忆')+'/'+({core:'核心档案',relationship:'关系变化',emotion:'情绪记忆',commitment:'未完成约定',episode:'事件片段',fact:'普通事实'}[x.layer]||'普通事实')+'/'+(x.category||'未分类')+'/重要度'+(x.importance||1)+'/检索分'+x._score+'] '+String(x.content||'').slice(0,650)+(x.context?'（背景：'+String(x.context).slice(0,180)+'）':'')+(x.emotion?'（情绪：'+String(x.emotion).slice(0,100)+'）':'')+(x.status==='resolved'?'（状态：已解决）':x.status==='uncertain'?'（状态：待确认）':'')+(x.keywords?.length?'（关键词：'+x.keywords.join('、')+'）':'')).join('\n');
+ const memoryText=memories.map(x=>'- ['+(x.pinned?'核心记忆':'长期记忆')+'/'+({core:'核心档案',relationship:'关系变化',emotion:'情绪记忆',commitment:'未完成约定',episode:'事件片段',fact:'普通事实'}[x.layer]||'普通事实')+'/'+(x.category||'未分类')+'/重要度'+(x.importance||1)+'/检索分'+x._score+'] '+String(x.content||'').slice(0,650)+(x.context?'（背景：'+String(x.context).slice(0,180)+'）':'')+(x.emotion?'（情绪：'+String(x.emotion).slice(0,100)+'）':'')+(x.status==='resolved'?'（状态：已解决）':x.status==='uncertain'?'（状态：待确认）':'')+(x.category==='promise'||x.layer==='commitment'?'（约定状态：'+({pending:'待兑现',fulfilled:'已兑现',cancelled:'已取消',broken:'已失约',paused:'暂时搁置'}[x.promiseStatus]||'待确认')+'）':'')+(x.keywords?.length?'（关键词：'+x.keywords.join('、')+'）':'')).join('\n');
  const loreText=lore.map(x=>'- '+x.title+'（关键词：'+(x.keywords||[]).join('、')+'）'+String(x.content||'').slice(0,900)).join('\n');
  const diaryText=diaries.map(x=>'- '+(x.date||'')+' '+(x.author==='char'?'角色日记':'User日记')+'《'+(x.title||'无标题')+'》：'+String(x.content||'').slice(0,350)).join('\n');
  const linkedEvents=(get('dear-event-ledger',[]).filter(x=>x.roleId===roleId).slice(-16));
@@ -323,7 +323,7 @@ function buildCompanionPrompt(roleId,latestMessage=''){
  '【关系发展与数值约束】',
  '普通问候、日常闲聊、重复夸奖、单次礼貌互动均不自动加分。只有出现新的、明确且有意义的关系事件才评估变化；同一事件只计算一次。慢热模式下普通正向事件通常0.1–0.3，持续关心或兑现承诺0.3–0.8，重大共同经历0.5–1.5，关系突破通常不超过2。负面变化按伤害程度谨慎调整，不因一次小摩擦清零长期积累。没有充分证据就保持数值不变。好感度高不代表角色失去脾气、边界或独立性。',
  '【记忆使用规则】',
- '记忆是线上与线下共享的事实中心，不是每轮都要复述的清单。同一事件的后续变化应视为连续经历，不要重复计数。约定状态包括待兑现、已兑现、已取消、已失约和暂时搁置。只在当前话题相关时自然调用；核心记忆、边界、未完成约定和反复出现的偏好优先。新消息与旧记忆冲突时，不要擅自覆盖：先识别可能是情况变化，并在必要时向用户确认。区分“确定事实”“用户偏好”“一次性事件”和“尚未确认的信息”。不要把推测写成事实。',
+ '同一主题的后续状态变化应更新原约定的状态并保留历史；已兑现的约定不再作为待办催促，已失约的约定要保留原因和情绪后果，不得擅自抹去。 记忆是线上与线下共享的事实中心，不是每轮都要复述的清单。同一事件的后续变化应视为连续经历，不要重复计数。约定状态包括待兑现、已兑现、已取消、已失约和暂时搁置。只在当前话题相关时自然调用；核心记忆、边界、未完成约定和反复出现的偏好优先。新消息与旧记忆冲突时，不要擅自覆盖：先识别可能是情况变化，并在必要时向用户确认。区分“确定事实”“用户偏好”“一次性事件”和“尚未确认的信息”。不要把推测写成事实。',
  '【长期记忆·按重要性与当前话题筛选】',memoryText||'暂无已保存的长期记忆。',
  '【相关世界书】',loreText||'暂无触发的世界书条目。',
  '【近期聊天连续性】',recentText||'暂无近期聊天记录。',

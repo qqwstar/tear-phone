@@ -59,11 +59,11 @@ exports.handler=async(event)=>{
    return resultImage(image,"image/png",{provider,referenceMode:decoded.length>0,usedReferences:decoded.map(x=>x.kind)});
   }
   if(decoded.length){
-   const form=new FormData();form.append("model",model);form.append("prompt",prompt.slice(0,12000));form.append("size",size);form.append("n","1");
+   const form=new FormData();form.append("model",model);form.append("prompt",guidedPrompt.slice(0,14000));form.append("size",size);form.append("n","1");
    decoded.forEach((img,index)=>form.append("image[]",new Blob([img.bytes],{type:img.mime}),"reference-"+img.kind+"-"+index+"."+(img.mime==="image/jpeg"?"jpg":img.mime.split("/")[1])));
    response=await fetch(endpointFor(base,"images/edits"),{method:"POST",headers:{"authorization":"Bearer "+key},body:form});
   }else{
-   response=await fetch(endpointFor(base,"images/generations"),{method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+key},body:JSON.stringify({model,prompt:prompt.slice(0,12000),size,n:1})});
+   response=await fetch(endpointFor(base,"images/generations"),{method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+key},body:JSON.stringify({model,prompt:guidedPrompt.slice(0,14000),size,n:1})});
   }
   data=await response.json().catch(()=>({}));
   if(!response.ok){const message=data?.error?.message||data?.message||("生图服务返回 HTTP "+response.status);return json(response.status>=400&&response.status<500?400:502,{error:String(message).slice(0,450),provider,referenceMode:decoded.length>0})}

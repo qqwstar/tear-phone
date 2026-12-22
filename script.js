@@ -22,7 +22,7 @@ function standardPage(a){return `<section class="panel"><div class="panel-icon">
 let apiEditingIndex=null;
 function settingsPage(){
  const interval=Math.max(1,Math.min(30,Number(get('dear-memory-extract-interval',6))||6));
- const batch=Math.max(1,Math.min(5,Number(get('dear-memory-extract-batch',3))||3));
+ const batch=Math.max(1,Math.min(20,Number(get('dear-memory-extract-batch',10))||10));
  const memoryLimit=Math.max(4,Math.min(24,Number(get('dear-memory-context-limit',12))||12));
  const keep=get('dear-background-keepalive',false),alerts=get('dear-message-notifications',false);
  const permission=('Notification' in window)?Notification.permission:'unsupported';
@@ -32,7 +32,7 @@ function settingsPage(){
  <p class="tiny-note">浏览器通知权限：${permission==='granted'?'已允许':permission==='denied'?'已拒绝（请在浏览器网站设置中重新允许）':permission==='unsupported'?'当前浏览器不支持':'尚未授权'}。网页关闭后推送需要额外的 Push 服务，目前尚未接入。</p></section>
  <section class="panel"><div class="memory-kicker">MEMORY AUTOMATION</div><h2>自动记忆整理</h2><p>你可以决定多久整理一次，以及每次最多保存几条。</p>
  <label class="field-label" for="memoryExtractInterval">每多少条用户消息整理一次</label><select class="field" id="memoryExtractInterval">${[2,3,4,5,6,8,10,12,15,20,30].map(n=>'<option value="'+n+'" '+(n===interval?'selected':'')+'>'+n+' 条用户消息</option>').join('')}</select>
- <label class="field-label" for="memoryExtractBatch">每次最多新增几条记忆</label><select class="field" id="memoryExtractBatch">${[1,2,3,4,5].map(n=>'<option value="'+n+'" '+(n===batch?'selected':'')+'>'+n+' 条</option>').join('')}</select>
+ <label class="field-label" for="memoryExtractBatch">每次最多新增几条记忆</label><select class="field" id="memoryExtractBatch">${[1,3,5,8,10,12,15,20].map(n=>'<option value="'+n+'" '+(n===batch?'selected':'')+'>'+n+' 条</option>').join('')}</select>
  <label class="field-label" for="memoryContextLimit">每轮聊天最多注入几条相关记忆</label><select class="field" id="memoryContextLimit">${[4,6,8,10,12,16,20,24].map(n=>'<option value="'+n+'" '+(n===memoryLimit?'selected':'')+'>'+n+' 条</option>').join('')}</select>
  <p class="tiny-note">整理会额外调用一次当前角色选择的模型；频率越高，API 用量也越多。记忆注入越多，上下文 token 消耗也会增加。</p></section>
  <section class="hint-panel"><b>关于后台运行</b><p>普通网页无法绕过 iOS、Android 或桌面浏览器的后台限制。此开关用于静音会话保留和回到页面时恢复状态，不代表网页关闭后仍会持续运行。真正离线接收消息需要 Service Worker、Push API 和服务端推送。</p></section>`;
@@ -69,8 +69,8 @@ function formatMessageTime(value){return value?new Date(value).toLocaleString('z
 function formatListTime(value){const d=new Date(value),now=new Date();return d.toDateString()===now.toDateString()?d.toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'}):d.toLocaleDateString('zh-CN',{month:'2-digit',day:'2-digit'})}
 async function autoExtractMemories(roleId,site){
  try{
-  const all=get('dear-chat-messages',[]).filter(x=>x.roleId===roleId),recent=all.slice(-18).map(x=>(x.who==='user'?'User':'Char')+'：'+(x.type==='image'?'[分享图片]':x.type==='transfer'?'[转账互动]':String(x.text||'').slice(0,500))).join('\n');
-  const system='你是长期陪伴关系的记忆整理器。只提取未来对话确实有用、相对稳定且有明确依据的信息：用户明确表达的长期偏好、重要事实、边界、承诺、重要共同经历、反复出现的习惯。不要提取普通闲聊、临时情绪、猜测、角色编造的事实、一次性无意义细节。不要把模型推断写成用户事实。已有记忆不重复保存。若没有值得保存的新信息，返回空数组。只输出合法 JSON，不要 Markdown。格式：{"memories":[{"content":"简洁且可独立理解的记忆","category":"fact|promise|event|preference|boundary","importance":1,"keywords":["关键词"]}]}. 最多输出'+Math.max(1,Math.min(5,Number(get('dear-memory-extract-batch',3))||3))+'条，importance为1到3。';
+  const all=get('dear-chat-messages',[]).filter(x=>x.roleId===roleId),recent=all.slice(-36).map(x=>(x.who==='user'?'User':'Char')+'：'+(x.type==='image'?'[分享图片]':x.type==='transfer'?'[转账互动]':String(x.text||'').slice(0,700))).join('\n');
+  const system='你是长期陪伴关系的记忆整理器。只提取未来对话确实有用、相对稳定且有明确依据的信息：用户明确表达的长期偏好、重要事实、边界、承诺、重要共同经历、反复出现的习惯。不要提取普通闲聊、临时情绪、猜测、角色编造的事实、一次性无意义细节。不要把模型推断写成用户事实。已有记忆不重复保存。若没有值得保存的新信息，返回空数组。只输出合法 JSON，不要 Markdown。格式：{"memories":[{"content":"简洁且可独立理解的记忆","category":"fact|promise|event|preference|boundary","importance":1,"keywords":["关键词"]}]}. 最多输出'+Math.max(1,Math.min(20,Number(get('dear-memory-extract-batch',10))||10))+'条，importance为1到3。每条尽量保留具体信息、时间背景、人物关系、原因与结果；同一主题的关联细节可整合成完整记忆，但不要把不同事件合并，也不要为了凑数拆碎同一件事。优先保留多条彼此独立、未来对话有用的信息。';
   const response=await fetch('/.netlify/functions/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({provider:site.provider,url:site.url,key:site.key,model:site.model,system,messages:[{role:'user',content:'请整理以下最近聊天中的新增长期记忆：\n'+recent}]})});
   if(!response.ok)return;
   const data=await response.json(),raw=String(data.reply||'').replace(/^\s*\`\`\`(?:json)?/i,'').replace(/\`\`\`\s*$/,'').trim();
@@ -78,9 +78,9 @@ async function autoExtractMemories(roleId,site){
   if(!Array.isArray(items))return;
   const memories=get('dear-memories',[]),existing=memories.filter(x=>x.roleId===roleId).map(x=>x.content||'');
   let added=0;
-  const maxItems=Math.max(1,Math.min(5,Number(get('dear-memory-extract-batch',3))||3));
+  const maxItems=Math.max(1,Math.min(20,Number(get('dear-memory-extract-batch',10))||10));
   for(const item of items.slice(0,maxItems)){
-   const content=String(item.content||'').trim().slice(0,600),normalized=content.replace(/\s+/g,' ').toLowerCase();
+   const content=String(item.content||'').trim().slice(0,1000),normalized=content.replace(/\s+/g,' ').toLowerCase();
    if(!content||content.length<2||existing.some(old=>memoryIsDuplicate(content,old)))continue;
    const category=['fact','promise','event','preference','boundary'].includes(item.category)?item.category:'fact';
    memories.push({id:'mem-ai-'+Date.now()+'-'+added,roleId,content,keywords:Array.isArray(item.keywords)?item.keywords.map(x=>String(x).trim()).filter(Boolean).slice(0,8):[],category,importance:Math.max(1,Math.min(3,Number(item.importance)||1)),pinned:Number(item.importance)>=3,createdAt:Date.now(),updatedAt:Date.now(),source:'ai'});
